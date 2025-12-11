@@ -1,0 +1,374 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    font-size: 62.5%;
+}
+body{
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: rgb(0, 251, 251);
+
+}
+.container{
+    width: 100vw;
+    height: 100vh;
+    background: rgb(29, 96, 163) url(edificios.PNG)repeat-x;
+    background-size: 150rem auto;
+    background-position:0 100%;
+    display: block;
+    place-items: center;
+    animation: bgAnim 10s linear infinite;
+    animation-play-state: paused;
+
+}
+@keyframes bgAnim{
+    0%{
+        background-position: 0 100%;
+
+    }
+    100%{
+        background-position: 105rem 100%;
+    }
+} 
+    
+
+
+
+.helicopter{
+
+    position: relative;
+    top: 500px;
+    width: 23.5rem;
+    height: 13rem;
+    perspective: 100rem;
+    display: flex;
+    align-items: flex-start; 
+}
+.helicopter div{
+    position: absolute;
+
+}
+
+.blade{/*mariposa*/
+    width: 13rem;
+    height: 2rem;
+    background: radial-gradient(#600505,#242424,#0a5c01);
+    left: 1.5rem;
+    top: 1rem;
+    transform: rotateX(70deg);
+    transform-style: preserve-3d;
+}
+.blade.spin{
+    animation: bladeAnim .1s  linear infinite;
+
+}
+
+@keyframes bladeAnim{
+    0%{
+        transform: rotateX(90deg) rotateZ(0);
+    }
+    100%{
+        transform: rotateX(90deg) rotateZ(360deg);
+    }
+
+}
+.main-rotor{
+    width: 2rem;
+    height: 1rem;
+    background-color:#0c4700;
+    left: 6rem;
+    transform: rotateX(-90deg);
+    transform-style: preserve-3d;
+}
+
+.main-rotor::before{
+    content: "";
+    width: 100%;
+    height: 100%;
+    background-color: blue;
+    position: absolute;
+    transform: rotateY(80deg);
+}
+.mast{/*mastil o soporte del mariposa grande*/
+    width: 0.4rem;
+    height: 0.6rem;
+    background-color: #000000;
+    left: 8rem;
+    top: 2.5rem;
+}
+
+.cockpit{/*cuerpo del cuerpo*/
+    width: 10rem;
+    height: 5rem;
+    top: 3rem;
+    left: 4rem;
+    background-color:#0c4700;
+    border-radius: 50% 40% 40% 40%;
+}
+.cockpit::before{/*ventana*/
+    content: "";
+    width: 4rem;
+    height: 2.5rem;
+    background-color: #a7a7a778;
+    position: absolute;
+    top: 0.1px;
+    border-radius: 100% 0 40% 0;
+}
+.piloto{/*cabeza piloto*/
+    content: "";
+    width: 1.2rem;
+    height: 1.2rem;
+    background-color: #000000;
+    position: absolute;
+    top: 7px;
+    left: 2rem;
+    border-radius: 100% 100% 100% 100%;
+}
+.cara{/*cabeza piloto*/
+    content: "";
+    width: 0.9rem;
+    height: 0.9rem;
+    background-color: #ffa270;
+    position: absolute;
+    top: 2px;
+    left: 0.1rem;
+    border-radius: 100% 100% 100% 100%;
+}
+
+.piloto::before{
+    content: "";
+    width: 0.8rem;
+    height: 0.7rem;
+    background-color: #000000;
+    position: absolute;
+    top: 12px;
+    left: 0.2rem;
+    border-radius: 100% 100% 0 0;
+}
+
+.landing-skid{
+    width: 11rem;
+    height: 5rem;
+    border-bottom: 0.5rem solid #000000;
+    border-left: 1rem solid transparent;
+    border-right: 1rem solid transparent;
+    border-radius: 0 0 2.5rem 2rem;
+}
+.landing-skid-1{
+    top: 4rem;
+    left: 3.5rem;
+}
+.landing-skid-2{
+    top: 5rem;
+    left: 3.5rem;
+}
+
+.landing-skid::before,
+.landing-skid::after{
+    content: "";
+    width: 0.5rem;
+    height: 0.7rem;
+    background-color: #000000;
+    position: absolute;
+    bottom: -0.1rem;
+}
+.landing-skid::before{
+    left: 3rem;
+}
+.landing-skid::after{
+    left: 7rem;
+}
+
+.tail-cone{/*cola*/
+    width: 9rem;
+    height: 1rem;
+    background-color: #0c4700;
+    top: 5rem;
+    left: 14rem;
+    border-radius: 0 50% 50% 0;
+}
+.tail-fin{/*elise1*/
+    width: 1rem;
+    height: 4rem;
+    background-color:#0c4700;
+    top: 3.5rem;
+    left: 22rem;
+    border-radius: 100% 0 0 100%;
+}
+.tailrotor{/*elise giratorio*/
+    width: 0.7rem;
+    height: 5rem;
+    background-color:#0c4700;
+    top: 3rem;
+    left: 23rem;
+
+
+}
+.tailrotor.spin{
+animation: tailRotoAnim 0.1s linear infinite;
+}
+@keyframes tailRotoAnim{
+    0%{
+        transform: rotateX(0);
+    }
+    100%{
+        transform: rotateX(360deg);
+    }
+}
+.helipuerto{
+    position: absolute;
+    bottom: 0;
+    left: 60rem;
+    width: 30rem;
+    height: 4rem;
+    background-color: #383737;
+    border-top: 0.7rem solid  #f54021;
+    animation: bgAnim 10s linear infinite;
+    animation-play-state: paused;
+}
+/*bolas de fuego*/
+.fuego{
+    position:absolute;
+    width: 80px; /*aqui cambiamos el tamño mas grande o mas pequeño*/
+    height: 80px;
+    background-image: url(fuego.gif);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#Explosion {
+    display: none;
+    position: absolute;
+    width: 400px;      /* puedes ajustar el tamaño */
+    height: auto;
+    z-index: 9999;
+    mix-blend-mode: screen; /* 🔥 elimina fondo verde en la mayoría de videos */
+    pointer-events: none; /* evita bloquear clics */
+}
+#hud{
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    color: white;
+    font-size: 2rem;
+    z-index: 9999;
+    font-family: Arial, Helvetica, sans-serif;
+    text-shadow: 3px 3px 5px black;
+}
+/* Selector corregido: #details (no #detailes) */
+#menu, #details {
+    position: fixed;       /* FIXED asegura que cubra toda la ventana */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(20, 20, 20, 0.95); /* un poco más oscuro/transparente */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#menu h1 {
+    font-size: 4rem;
+    margin-bottom: 40px;
+}
+
+#menu button, #details button {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    margin: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background: orange;
+    color: black;
+    font-weight: bold;
+}
+
+#details h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.oculto {
+    display: none !important;
+}
+#menuHeli{
+    width: 180px;
+    margin-bottom: 20px;
+    image-rendering: auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

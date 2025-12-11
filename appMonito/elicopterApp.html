@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helicopter Game</title>
+    <link rel="stylesheet" href="elicopterApp.css">
+</head>
+<body>
+
+    <!-- MENÚ PRINCIPAL -->
+    <div id="menu">
+        <img id="menuHeli" src="HELI.gif" alt="helicoptero">
+        <h1>HELI-GAME</h1>
+        <button id="btnStart">INICIAR JUEGO</button>
+        <button id="btnDetails">DETALLES DEL JUEGO</button>
+    </div>
+
+    <!-- DETALLES DEL JUEGO (APARECE DEBAJO DEL MENÚ) -->
+    <div id="details" class="oculto">
+        <h2>DETALLES DEL JUEGO</h2>
+        <p>
+            🚁 USA LAS TECLAS 4 Y 6 PARA MOVER EL HELICOPTERO. <br>
+            🚁 PRESIONA SPACE PARA ELEVAR EL HELICÓPTERO. <br>
+            🚁 SI UNA BOLA DE FUEGO TE GOLPEA, PIERDES EL JUEGO.
+        </p>
+        <button id="btnCloseDetails">❌</button>
+    </div>
+
+
+
+    <!-- CONTENEDOR DEL JUEGO -->
+    <div id="gameContainer" style="display:none;">
+
+        <!-- HUD -->
+        <div id="hud">
+            <div id="score">PUNTOS: 0</div>
+            <div id="highscore">RÉCORD: 0</div>
+        </div>
+
+        <!-- JUEGO -->
+        <div id="container" class="container">
+            <div class="helipuerto" id="helipuerto"></div>
+
+            <div class="helicopter" id="helicopter">
+                <div class="blade" id="blade">
+                    <div class="main-rotor"></div>
+                </div>
+                <div class="mast"></div>
+                <div class="cockpit">
+                    <div class="piloto"><div class="cara"></div></div>
+                </div>
+                <div class="landing-skid landing-skid-1"></div>
+                <div class="landing-skid landing-skid-2"></div>
+                <div class="tail-cone"></div>
+                <div class="tail-fin"></div>
+                <div class="tailrotor" id="tailrotor"></div>
+            </div>
+
+            <video id="Explosion" src="videos/Explosion.mp4" style="display:none; position:absolute;"></video>
+            <audio id="audioDespegue" src="sonidos/despegue.mp3"></audio>
+            <audio id="audioExplosion" src="sonidos/audioExplosion.mp3"></audio>
+
+        </div>
+
+
+    </div>
+
+    <script src="elicopterApp.js"></script>
+</body>
+</html>
